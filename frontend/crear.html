@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Crea tu Universo de Ti ✦</title>
+  <meta name="description" content="Crea un universo en 3D con su nombre y su foto escritos en las estrellas. Sin cuentas, sin bases de datos." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="stylesheet" href="css/crear.css" />
+</head>
+<body class="pagina-crear">
+
+  <div class="cielo" aria-hidden="true"></div>
+
+  <main class="crear">
+    <header class="crear__cabeza">
+      <a class="marca" href="./">✦ Universo de Ti</a>
+      <h1>Crea un universo<br /><em>para alguien especial</em></h1>
+      <p>Su foto y su nombre escritos con estrellas, en un link que puedes mandar por WhatsApp.</p>
+    </header>
+
+    <form id="formulario" autocomplete="off" novalidate>
+
+      <!-- ============ 1. FOTO ============ -->
+      <section class="paso">
+        <h2><span>1</span> Una foto <small>(opcional)</small></h2>
+
+        <label id="zonaFoto" class="zona-foto" for="inputFoto">
+          <input id="inputFoto" type="file" accept="image/*" hidden />
+          <span class="zona-foto__icono">📷</span>
+          <strong>Toca para elegir una foto</strong>
+          <small>Se procesa en tu dispositivo. No se sube a ningún lado.</small>
+        </label>
+
+        <div id="recorte" class="recorte" hidden>
+          <canvas id="lienzoRecorte" class="recorte__lienzo"></canvas>
+          <p class="recorte__ayuda">Arrastra para acomodar · usa la barra para hacer zoom</p>
+          <input id="zoom" class="recorte__zoom" type="range" min="1" max="3" step="0.01" value="1" aria-label="Zoom" />
+          <div class="recorte__botones">
+            <label class="boton boton--fantasma" for="inputFoto">Cambiar</label>
+            <button id="quitarFoto" class="boton boton--fantasma" type="button">Quitar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. MENSAJE ============ -->
+      <section class="paso">
+        <h2><span>2</span> El mensaje</h2>
+
+        <label class="campo" for="para">Su nombre <span class="contador" id="cPara">0/40</span></label>
+        <input id="para" maxlength="40" required placeholder="Ej: Valentina" />
+
+        <label class="campo" for="mensaje">Mensaje final <span class="contador" id="cMensaje">0/120</span></label>
+        <div class="sugerencias" id="sugerencias">
+          <button type="button">eres mi universo entero</button>
+          <button type="button">contigo todo tiene sentido</button>
+          <button type="button">te elegiría en todas las galaxias</button>
+          <button type="button">gracias por existir</button>
+          <button type="button">eres mi lugar favorito del universo</button>
+        </div>
+        <textarea id="mensaje" maxlength="120" required placeholder="O escribe el tuyo…"></textarea>
+
+        <label class="campo" for="de">Tu nombre <small>(opcional)</small> <span class="contador" id="cDe">0/40</span></label>
+        <input id="de" maxlength="40" placeholder="Ej: Yilder" />
+
+        <label class="campo" for="fecha">¿Desde cuándo están juntos? <small>(opcional)</small></label>
+        <input id="fecha" type="date" />
+        <p class="nota">Al final saldrá algo como: <em>"Llevamos 1 año, 3 meses y 12 días juntos"</em>.</p>
+      </section>
+
+      <!-- ============ 3. MÚSICA ============ -->
+      <section class="paso">
+        <h2><span>3</span> La música del final</h2>
+        <div class="musicas" role="radiogroup">
+          <label class="musica">
+            <input type="radio" name="musica" value="renacer" checked />
+            <span class="musica__tarjeta"><b>✨ Luminosa</b><small>Campanitas y calma</small></span>
+            <button type="button" class="musica__play" data-audio="audio/renacer.mp3" aria-label="Escuchar Luminosa">▶</button>
+          </label>
+          <label class="musica">
+            <input type="radio" name="musica" value="piano" />
+            <span class="musica__tarjeta"><b>🎹 Piano suave</b><small>Íntima y tierna</small></span>
+            <button type="button" class="musica__play" data-audio="audio/piano.mp3" aria-label="Escuchar Piano suave">▶</button>
+          </label>
+          <label class="musica">
+            <input type="radio" name="musica" value="epica" />
+            <span class="musica__tarjeta"><b>🥁 Épica</b><small>Tambores y emoción</small></span>
+            <button type="button" class="musica__play" data-audio="audio/epica.mp3" aria-label="Escuchar Épica">▶</button>
+          </label>
+        </div>
+      </section>
+
+      <!-- ============ 4. PRIVACIDAD ============ -->
+      <section class="paso paso--privacidad">
+        <h2>🔒 Tu privacidad</h2>
+        <ul>
+          <li>Tus fotos y mensajes <b>no se suben a ningún servidor ni se guardan en ninguna base de datos</b>.</li>
+          <li>Todo se procesa en tu propio dispositivo y viaja <b>únicamente dentro del link</b> que generas (después del símbolo <code>#</code>, que los navegadores nunca envían a internet).</li>
+          <li>Nosotros no podemos ver, guardar ni recuperar tu información. Si pierdes el link, se pierde el universo.</li>
+          <li>Cualquier persona que tenga el link puede ver su contenido: compártelo solo con quien quieras.</li>
+          <li>Sube solo fotos tuyas o de personas que estén de acuerdo.</li>
+        </ul>
+        <label class="acepto">
+          <input id="acepto" type="checkbox" required />
+          <span>Entiendo y acepto</span>
+        </label>
+      </section>
+
+      <p id="error" class="error" role="alert"></p>
+      <button id="generar" class="boton boton--grande" type="submit">Crear mi universo ✦</button>
+    </form>
+
+    <!-- ============ RESULTADO ============ -->
+    <section id="resultado" class="resultado" hidden>
+      <h2>¡Tu universo está listo! 💫</h2>
+      <p class="resultado__link"><span id="linkCorto"></span></p>
+      <p id="linkInfo" class="nota"></p>
+
+      <div class="resultado__botones">
+        <button id="compartir" class="boton" type="button">Compartir ✦</button>
+        <a id="whatsapp" class="boton boton--whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <button id="copiar" class="boton boton--fantasma" type="button">Copiar link</button>
+        <a id="vistaPrevia" class="boton boton--fantasma" target="_blank" rel="noopener">Ver vista previa</a>
+      </div>
+
+      <div id="cajaQR" class="qr" hidden>
+        <canvas id="qr"></canvas>
+        <a id="descargarQR" class="boton boton--fantasma" download="universo-de-ti-qr.png">Descargar QR</a>
+      </div>
+      <p id="sinQR" class="nota" hidden>💡 El código QR solo está disponible sin foto: con foto, el link es demasiado grande para un QR.</p>
+
+      <button id="otro" class="boton boton--fantasma" type="button">Crear otro</button>
+    </section>
+
+    <footer class="crear__pie">Hecho con código y mucho cariño · <a href="https://github.com/yilder-rodriguez/Universo_de_Ti" target="_blank" rel="noopener">código abierto en GitHub</a></footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script type="module" src="js/crear.js"></script>
+</body>
+</html>

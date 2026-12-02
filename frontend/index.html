@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Universo de Ti ✦</title>
+  <meta name="description" content="Universo de Ti: un universo en 3D hecho con código, con tu nombre y tu foto escritos en las estrellas." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- Lienzo 3D (todo el universo se dibuja aquí) -->
+  <canvas id="lienzo"></canvas>
+
+  <!-- ===================== INTRO ===================== -->
+  <section id="intro" class="intro">
+    <div class="intro__contenido">
+      <p class="intro__etiqueta">✦ universo de ti ✦</p>
+      <h1 class="intro__titulo">Un universo<br />para <span id="introPara">ti</span></h1>
+
+      <div class="carga">
+        <div class="carga__pista"><div id="barraCarga" class="carga__barra"></div></div>
+        <span id="textoCarga" class="carga__texto">0%</span>
+      </div>
+
+      <button id="btnEntrar" class="boton" type="button">Entrar al universo</button>
+      <p class="intro__audifonos">🎧 Ponte audífonos y sube el volumen</p>
+    </div>
+  </section>
+
+  <!-- ===================== HUD (modo explorar) ===================== -->
+  <div id="etiquetas" class="etiquetas oculto"></div>
+
+  <div id="hud" class="hud oculto">
+    <header class="hud__arriba">
+      <span class="marca">✦ Universo de Ti</span>
+      <div class="hud__botones">
+        <button id="btnVista" class="icono" type="button" title="Vista general">◎</button>
+        <button id="btnSonido" class="icono" type="button" title="Sonido">🔊</button>
+      </div>
+    </header>
+
+    <footer class="hud__abajo">
+      <nav id="menuPlanetas" class="menu" aria-label="Planetas"></nav>
+      <button id="btnHistoria" class="boton boton--cta" type="button">Continuar la historia ✦</button>
+    </footer>
+  </div>
+
+  <!-- Panel de información del planeta -->
+  <aside id="panel" class="panel oculto" aria-live="polite">
+    <p class="panel__etiqueta">planeta</p>
+    <h2 id="panelNombre" class="panel__nombre"></h2>
+    <p id="panelDato" class="panel__dato"></p>
+    <p id="panelMensaje" class="panel__mensaje"></p>
+    <div class="panel__botones">
+      <button id="panelVolver" class="boton boton--fantasma" type="button">← Volver</button>
+      <button id="panelContinuar" class="boton" type="button" hidden>Continuar 🌍</button>
+    </div>
+  </aside>
+
+  <!-- Textos de la historia -->
+  <div id="narrativa" class="narrativa"></div>
+
+  <!-- Terminal que "compila" el recuerdo en ASCII -->
+  <section id="terminal" class="terminal oculto" aria-hidden="true">
+    <div class="terminal__ventana">
+      <div class="terminal__barra">
+        <span></span><span></span><span></span>
+        <p>recuerdo.exe</p>
+      </div>
+      <div class="terminal__cuerpo">
+        <div id="terminalLog" class="terminal__log"></div>
+        <canvas id="terminalArte" class="terminal__arte"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pantalla final -->
+  <section id="final" class="final oculto">
+    <p class="final__para"><span id="finalPara"></span></p>
+    <p id="finalMensaje" class="final__mensaje"></p>
+    <p id="finalDe" class="final__de"></p>
+    <p id="finalContador" class="final__contador"></p>
+    <div class="final__botones">
+      <button id="btnAlternar" class="boton boton--fantasma" type="button" data-viendo="foto" hidden>✦ Ver nombre</button>
+      <button id="btnRepetir" class="boton boton--fantasma" type="button">↺ Ver de nuevo</button>
+      <button id="btnCompartir" class="boton" type="button">Compartir ✦</button>
+      <a class="boton boton--fantasma" href="crear.html">Crear el tuyo</a>
+    </div>
+    <p class="final__privacidad">🔒 Este universo vive solo dentro de su link. No se guarda en ningún servidor.</p>
+  </section>
+
+  <div id="destello" class="destello"></div>
+  <div id="aviso" class="aviso" role="status"></div>
+
+  <!-- Librerías desde CDN (no hay que instalar nada) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

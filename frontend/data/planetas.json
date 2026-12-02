@@ -1,0 +1,58 @@
+{
+  "sol": {
+    "nombre": "Sol",
+    "radio": 4.2,
+    "dato": "Contiene el 99,8 % de toda la masa del sistema solar.",
+    "mensaje": "Todo gira alrededor de algo. Mi mundo gira alrededor de ti."
+  },
+  "planetas": [
+    {
+      "nombre": "Mercurio", "tipo": "rocoso", "radio": 0.55, "distancia": 8.5, "velocidad": 0.42, "rotacion": 0.2,
+      "inclinacion": 0.02, "colores": ["#5d554f", "#9a8f86", "#c9bfb5"],
+      "dato": "Es el más cercano al Sol: un año allí dura solo 88 días.",
+      "mensaje": "Eres lo primero en lo que pienso al despertar."
+    },
+    {
+      "nombre": "Venus", "tipo": "gaseoso", "radio": 0.95, "distancia": 12, "velocidad": 0.31, "rotacion": 0.05,
+      "inclinacion": 0.03, "colores": ["#b9874a", "#e8c37f", "#f5e2b5"], "atmosfera": "#ffcf8a",
+      "dato": "Es el planeta más caliente: unos 465 °C en su superficie.",
+      "mensaje": "Brillas más que Venus en el cielo de la tarde."
+    },
+    {
+      "nombre": "Tierra", "tipo": "tierra", "radio": 1.0, "distancia": 16.5, "velocidad": 0.25, "rotacion": 0.35,
+      "inclinacion": 0.0, "colores": ["#1a4fa0", "#2f7a35", "#ffffff"], "atmosfera": "#5aa9ff", "luna": true,
+      "dato": "Es el único planeta conocido con vida.",
+      "mensaje": "Aquí vivo yo… y aquí te encontré a ti."
+    },
+    {
+      "nombre": "Marte", "tipo": "rocoso", "radio": 0.72, "distancia": 21, "velocidad": 0.2, "rotacion": 0.33,
+      "inclinacion": 0.03, "colores": ["#6e2412", "#b5502a", "#e09060"], "atmosfera": "#ff9a6a",
+      "dato": "Tiene el volcán más alto del sistema solar: el Monte Olimpo.",
+      "mensaje": "Iría hasta Marte solo por verte sonreír."
+    },
+    {
+      "nombre": "Júpiter", "tipo": "gaseoso", "radio": 2.7, "distancia": 30, "velocidad": 0.11, "rotacion": 0.7,
+      "inclinacion": 0.01, "colores": ["#8a5a3a", "#e3c9a0", "#c47a4a"],
+      "dato": "Es tan grande que le caben más de 1.300 Tierras.",
+      "mensaje": "Lo que siento por ti es más grande que Júpiter."
+    },
+    {
+      "nombre": "Saturno", "tipo": "gaseoso", "radio": 2.25, "distancia": 40, "velocidad": 0.085, "rotacion": 0.6,
+      "inclinacion": 0.02, "colores": ["#a88a55", "#ead9a8", "#c9a86a"], "anillos": true,
+      "dato": "Sus anillos están hechos de hielo y roca.",
+      "mensaje": "Si pudiera, te regalaría los anillos de Saturno."
+    },
+    {
+      "nombre": "Urano", "tipo": "gaseoso", "radio": 1.65, "distancia": 49, "velocidad": 0.06, "rotacion": 0.45,
+      "inclinacion": 0.01, "colores": ["#5fb8c4", "#9fe3ea", "#d8f6f8"], "inclinacionEje": 1.7, "atmosfera": "#9ff0ff",
+      "dato": "Gira acostado: su eje está inclinado unos 98°.",
+      "mensaje": "Eres única, como Urano, que gira distinto a todos."
+    },
+    {
+      "nombre": "Neptuno", "tipo": "gaseoso", "radio": 1.6, "distancia": 57, "velocidad": 0.048, "rotacion": 0.48,
+      "inclinacion": 0.02, "colores": ["#1b3a9a", "#3f6fe0", "#8fb3ff"], "atmosfera": "#6f9dff",
+      "dato": "Tiene los vientos más rápidos: más de 2.000 km/h.",
+      "mensaje": "Aunque estuvieras tan lejos como Neptuno, te encontraría."
+    }
+  ]
+}
